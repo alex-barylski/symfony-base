@@ -1,0 +1,45 @@
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Documentation
+*.md
+README.md
+docs/
+
+# Docker files
+docker-compose*.yml
+Dockerfile*
+
+# Environment files (except main .env)
+symfony/.env.local
+symfony/.env.*.local
+!symfony/.env
+!symfony/.env.dev
+!symfony/.env.test
+
+# Symfony cache and logs
+symfony/var/cache/
+symfony/var/log/
+symfony/var/sessions/
+
+# Dependencies (will be installed in container)
+symfony/vendor/
+symfony/node_modules/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Backups
+backups/
+

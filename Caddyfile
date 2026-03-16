@@ -1,0 +1,24 @@
+{
+    auto_https off
+    admin off
+}
+
+# Use $PORT environment variable (Cloud Run sets this to 8080)
+# Falls back to 8080 if $PORT is not set
+:{$PORT:8080} {
+    root * /app/public
+    encode gzip zstd
+    
+    # FrankenPHP's built-in PHP handler for Symfony
+    php_server
+    
+    # Serve static files
+    file_server
+    
+    # Logging to stdout for Docker
+    log {
+        output stdout
+        format console
+    }
+}
+
