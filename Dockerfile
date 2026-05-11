@@ -25,19 +25,19 @@ WORKDIR /app
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 # Copy composer files first for better layer caching
-COPY symfony/composer.json /app/
+COPY app/composer.json /app/
 
 # Install production dependencies only (no dev)
 RUN composer install --no-dev --no-interaction --no-progress --optimize-autoloader --no-scripts
 
 # Copy application files
-COPY symfony/bin/ /app/bin/
-COPY symfony/config/ /app/config/
-COPY symfony/public/ /app/public/
-COPY symfony/src/ /app/src/
-COPY symfony/templates/ /app/templates/
-COPY symfony/translations/ /app/translations/
-COPY symfony/.env /app/.env
+COPY app/bin/ /app/bin/
+COPY app/config/ /app/config/
+COPY app/public/ /app/public/
+COPY app/src/ /app/src/
+COPY app/templates/ /app/templates/
+COPY app/translations/ /app/translations/
+COPY app/.env /app/.env
 
 # Copy server configuration
 COPY Caddyfile /etc/caddy/Caddyfile
@@ -55,13 +55,13 @@ FROM base AS dev
 # Install ALL dependencies including dev
 RUN composer install --no-interaction --prefer-dist
 
-# Copy development-specific files that exist in symfony directory
-COPY symfony/.env.dev /app/.env.local
-COPY symfony/tests/ /app/tests/
-COPY symfony/phpunit.dist.xml /app/phpunit.dist.xml
-COPY symfony/migrations/ /app/migrations/
-COPY symfony/assets/ /app/assets/
-COPY symfony/importmap.php /app/importmap.php
+# Copy development-specific files that exist in app directory
+COPY app/.env.dev /app/.env.local
+COPY app/tests/ /app/tests/
+COPY app/phpunit.dist.xml /app/phpunit.dist.xml
+COPY app/migrations/ /app/migrations/
+COPY app/assets/ /app/assets/
+COPY app/importmap.php /app/importmap.php
 
 # Set development environment variables
 ENV APP_ENV=dev
@@ -84,10 +84,10 @@ FROM base AS test
 RUN composer install --no-interaction --prefer-dist
 
 # Copy test files
-COPY symfony/.env.test /app/.env.test
-COPY symfony/tests/ /app/tests/
-COPY symfony/phpunit.dist.xml /app/phpunit.dist.xml
-COPY symfony/migrations/ /app/migrations/
+COPY app/.env.test /app/.env.test
+COPY app/tests/ /app/tests/
+COPY app/phpunit.dist.xml /app/phpunit.dist.xml
+COPY app/migrations/ /app/migrations/
 
 # Set test environment variables
 ENV APP_ENV=test
@@ -135,7 +135,7 @@ COPY --from=base /app/translations /app/translations
 COPY --from=base /app/.env /app/.env
 
 # Copy composer files (needed for autoloader)
-COPY symfony/composer.json symfony/composer.lock /app/
+COPY app/composer.json app/composer.lock /app/
 
 # Copy Caddyfile
 COPY Caddyfile /etc/caddy/Caddyfile
