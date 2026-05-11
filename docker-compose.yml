@@ -10,7 +10,7 @@ services:
     ports:
       - "8080:8080"  # Changed to 8080 for Cloud Run compatibility
     volumes:
-      - ./symfony:/app  # Mount symfony directory for live reload
+      - ./app:/app  # Mount app directory for live reload
     environment:
       SERVER_NAME: localhost
       APP_ENV: dev
